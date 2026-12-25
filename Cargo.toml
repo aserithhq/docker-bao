@@ -1,0 +1,27 @@
+[package]
+name = "docker-bao"
+version = "1.0.1"
+edition = "2024"
+license = "MIT"
+description = "Docker CLI plugin that injects OpenBao KV v2 secrets into Docker Compose in memory with zero .env files on disk"
+repository = "https://github.com/aserithhq/docker-bao"
+readme = "README.md"
+keywords = ["docker", "compose", "openbao", "vault", "secrets"]
+categories = ["command-line-utilities"]
+
+[[bin]]
+name = "docker-bao"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive", "env"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-webpki-roots", "rustls-tls-native-roots"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml_ng = "0.10"
+thiserror = "2.0"
+tokio = { version = "1.44", features = ["macros", "rt-multi-thread", "net"] }
+zeroize = { version = "1.8", features = ["derive"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
